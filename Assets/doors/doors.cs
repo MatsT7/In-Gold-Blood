@@ -1,22 +1,19 @@
-using Unity.VisualScripting;
+
+using Unity.Mathematics;
 using UnityEngine;
 
 public class doors : MonoBehaviour
 {
 
     float min_distance = 2.5f;
+    float door_speed = 3;
+
     public GameObject player;
     public GameObject door_prompt;
 
-    void Start()
-    {
-
-    }
-    
-    float distance_to_door(Transform door)
-    {
-        return Vector3.Distance(player.transform.position, door.transform.position);
-    }
+    void Start(){}
+    float distance_to_door(Transform door) { return Vector3.Distance(player.transform.position, door.transform.position); }
+    float lerp(float a, float b, float t){ return a + (b - a) * t; }
 
     void Update()
     {
@@ -24,6 +21,9 @@ public class doors : MonoBehaviour
 
         foreach (Transform child in transform) //get nearest door which is also in range
         {
+            //smoothly open and close doors
+            child.transform.rotation = Quaternion.Euler(0, lerp(child.transform.eulerAngles.y, child.GetComponent<door_variables>().angle, door_speed * Time.deltaTime), 0);
+
             //check if door is within range, then if there's no closest door or the door is closer than the previous closest door -> set new closest
             if (distance_to_door(child) <= min_distance && (nearest_door == null || distance_to_door(child) < distance_to_door(nearest_door)))
             {
@@ -34,13 +34,24 @@ public class doors : MonoBehaviour
         if (nearest_door) //found nearest door in range
         {
             //set "open door" text to door location
-            door_prompt.transform.position = nearest_door.transform.position;
+            door_prompt.transform.position = nearest_door.GetChild(0).transform.position;
             door_prompt.transform.LookAt(player.transform.position);
 
             //interact with door function here
             if (Input.GetKeyDown(KeyCode.E))
             {
                 print("Interaction with " + nearest_door.ToString());
+
+                if (nearest_door.GetComponent<door_variables>().open == true)
+                {
+                    nearest_door.GetComponent<door_variables>().open = false;
+                    nearest_door.GetComponent<door_variables>().angle += 90;
+                }
+                else
+                {
+                    nearest_door.GetComponent<door_variables>().open = true;
+                    nearest_door.GetComponent<door_variables>().angle -= 90;
+                }
             }
         }
         else //not near a door, remove "open door" text
