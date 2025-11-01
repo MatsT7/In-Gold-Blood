@@ -5778,6 +5778,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 051106d92fadf12489cb4f7fcbd64388, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  PlayerCam: {fileID: 0}
   moveSpeed: 5
   groundDrag: 5
   playerHeight: 2
