@@ -2,11 +2,11 @@ using UnityEngine;
 
 public class door_variables : MonoBehaviour
 {
-    public float angle;
     public bool open;
+    public float base_angle;
 
     void Start()
     {
-        angle = transform.eulerAngles.y;
+        base_angle = transform.eulerAngles.y;
     }
 }

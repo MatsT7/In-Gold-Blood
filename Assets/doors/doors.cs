@@ -12,7 +12,7 @@ public class doors : MonoBehaviour
     public GameObject door_prompt;
 
     void Start(){}
-    float distance_to_door(Transform door) { return Vector3.Distance(player.transform.position, door.transform.position); }
+    float distance_to_door(Transform door) { return Vector3.Distance(player.transform.position, door.GetChild(0).transform.position); }
     float lerp(float a, float b, float t){ return a + (b - a) * t; }
 
     void Update()
@@ -22,8 +22,10 @@ public class doors : MonoBehaviour
         foreach (Transform child in transform) //get nearest door which is also in range
         {
             //smoothly open and close doors
-            child.transform.rotation = Quaternion.Euler(0, lerp(child.transform.eulerAngles.y, child.GetComponent<door_variables>().angle, door_speed * Time.deltaTime), 0);
-
+            int angle = 0;
+            if (child.GetComponent<door_variables>().open){ angle = 90; }
+            child.transform.rotation = Quaternion.Euler(0, lerp(child.transform.eulerAngles.y, child.GetComponent<door_variables>().base_angle + angle, door_speed * Time.deltaTime), 0);
+            print(lerp(child.transform.eulerAngles.y, child.GetComponent<door_variables>().base_angle + angle, door_speed * Time.deltaTime));
             //check if door is within range, then if there's no closest door or the door is closer than the previous closest door -> set new closest
             if (distance_to_door(child) <= min_distance && (nearest_door == null || distance_to_door(child) < distance_to_door(nearest_door)))
             {
@@ -42,15 +44,13 @@ public class doors : MonoBehaviour
             {
                 print("Interaction with " + nearest_door.ToString());
 
-                if (nearest_door.GetComponent<door_variables>().open == true)
+                if (nearest_door.GetComponent<door_variables>().open)
                 {
                     nearest_door.GetComponent<door_variables>().open = false;
-                    nearest_door.GetComponent<door_variables>().angle += 90;
                 }
                 else
                 {
                     nearest_door.GetComponent<door_variables>().open = true;
-                    nearest_door.GetComponent<door_variables>().angle -= 90;
                 }
             }
         }
