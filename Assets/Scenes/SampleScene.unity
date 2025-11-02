@@ -375,7 +375,7 @@ GameObject:
   - component: {fileID: 397049058}
   - component: {fileID: 397049057}
   m_Layer: 0
-  m_Name: some_door (1)
+  m_Name: some_other_door
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -709,7 +709,7 @@ MonoBehaviour:
   m_VertexBufferAutoSizeReduction: 0
   m_useMaxVisibleDescender: 1
   m_pageToDisplay: 1
-  m_margin: {x: 9.274134, y: 1.6165353, z: 9.2801, w: 1.5222545}
+  m_margin: {x: 9.274134, y: 1.6164023, z: 9.2801, w: 1.5222545}
   m_isUsingLegacyAnimationComponent: 0
   m_isVolumetricText: 0
   _SortingLayer: 0
@@ -1536,7 +1536,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3e2ef5835de517e45b5b7f438387316e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  player: {fileID: 1248983048}
+  player: {fileID: 963194225}
   door_prompt: {fileID: 1065238461}
 --- !u!1 &1248983048
 GameObject:
@@ -1723,14 +1723,14 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1672736330}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0.7071068, z: 0, w: 0.7071068}
-  m_LocalPosition: {x: -0.692, y: 0.11, z: 6.227}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -1.721, y: 0.11, z: 5.264}
   m_LocalScale: {x: 0.2, y: 2, z: 0.2}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 888047132}
   m_Father: {fileID: 1101128979}
-  m_LocalEulerAnglesHint: {x: 0, y: 90, z: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!65 &1672736332
 BoxCollider:
   m_ObjectHideFlags: 0

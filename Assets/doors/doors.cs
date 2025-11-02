@@ -35,7 +35,7 @@ public class doors : MonoBehaviour
         {
             //set "open door" text to door location
             door_prompt.transform.position = nearest_door.GetChild(0).transform.position;
-            door_prompt.transform.LookAt(player.transform.position);
+            door_prompt.transform.LookAt(door_prompt.transform.position - player.transform.position + door_prompt.transform.position);
 
             //interact with door function here
             if (Input.GetKeyDown(KeyCode.E))
